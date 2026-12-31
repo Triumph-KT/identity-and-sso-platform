@@ -25,7 +25,7 @@ Keto runs in the stack as the permissions engine; the two services described her
 | Session gate | Oathkeeper's session authenticator calls the policy service rather than Kratos, so one policy applies to every rule at once. It forwards the original HTTP method, so the gate answers every method |
 | Gate cache | Successful checks cached for 10 s (configurable, clamped to 60), keyed on the session cookie only, one retry on transport failure |
 | Cookie | One session cookie scoped to the parent domain; Hydra runs in production mode so its cookies carry the Secure attribute |
-| UI | Go templates, 13 pages, drives Kratos self-service flows and Hydra login and consent; TOTP QR codes, backup codes, second-factor upgrade, session list and revoke |
+| UI | Go templates, 10 pages, drives Kratos self-service flows and Hydra login and consent; TOTP QR codes, backup codes, second-factor upgrade, session list and revoke |
 | Identity header | The proxy injects the Kratos identity id; products key their data on it, so it never changes for a person |
 | Account migration | A mailed six-digit code moves an existing account to the platform's mail identity without creating a second identity, and writes the OIDC credential so the next sign-in matches |
 | Two instances | Internal (one identity pool, one upstream method) and auth-as-a-service (one pool per customer application, several providers), same images, separate databases and secrets, selected by `INSTANCE_MODE` |
